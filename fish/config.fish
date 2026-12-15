@@ -22,8 +22,8 @@ if status is-interactive # Commands to run in interactive sessions can go here
     	alias logout "gnome-session-quit --no-prompt --logout"
     else if [ $XDG_CURRENT_DESKTOP = "umbriel" ]
     	alias logout "umbriel msg session-quit skip-confirmation"
-    else if [ $XDG_SESSION_TYPE = "wayland" ]
-    	alias logout "hyprctl dispatch exit"
+    else if [ $XDG_CURRENT_DESKTOP = "Hyprland" ]
+    	alias logout "hyprctl dispatch 'hl.dsp.exit()'"
     end
 
 
