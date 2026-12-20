@@ -3,7 +3,7 @@ if status is-interactive # Commands to run in interactive sessions can go here
     set -x CC "/usr/bin/gcc"
     set -x CXX "/usr/bin/g++"
     set -x CMAKE_EXPORT_COMPILE_COMMANDS "ON"
-    set -x EDITOR $HOME/.local/bin/lvim
+    set -x EDITOR nvim
     set -x SAM_CLI_TELEMETRY 0
     set -x SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/ssh-agent.socket"
     set -e DEBUGINFOD_URLS
@@ -29,8 +29,7 @@ if status is-interactive # Commands to run in interactive sessions can go here
 
     alias poweroff="systemctl poweroff"
     alias reboot "systemctl reboot"
-    alias vim lvim 
-    alias nvim lvim
+    alias vim nvim 
     alias ssh 'TERM=tmux-256color command ssh'
     alias config='git --git-dir=$HOME/Projects/dotfiles_bare_git --work-tree=$HOME/.config'
     alias icat 'feh -F'
