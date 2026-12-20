@@ -8,7 +8,7 @@ CONFIG="-Leditor -f $HOME/.config/tmux/editor.conf"
 
 if [[ $(ps -aux | grep -c "tmux -Leditor") == "1" ]]; then
 	tmux $CONFIG new-session -s editor -c "$FINAL" \; \
-        send-keys "nvm use latest && lvim; tmux kill-pane" C-m \; \
+        send-keys "fish -ic 'nvim'; tmux kill-pane" C-m \; \
         split-window -v -c "$FINAL" -l 17 \; \
         resize-pane -t1 -Z
 else
@@ -16,14 +16,13 @@ else
 	IS_ATTACHED=$(echo "$INFO" | awk -F ':' '{ if ( $1 == "editor" ) print $2 }')
 	if [ "$IS_ATTACHED" == "1" ]; then
 		tmux $CONFIG neww -t editor -c "$FINAL" \; \
-            send-keys "nvm use latest && lvim; tmux kill-pane" C-m \; \
+            send-keys "fish -ic 'nvim'; tmux kill-pane" C-m \; \
             split-window -v -c "$FINAL" -l 17 \; \
             resize-pane -t1 -Z
 	else
 		tmux $CONFIG new-session -A -s editor -c "$FINAL" \; \
-            send-keys "nvm use latest && lvim" C-m \; \
+            send-keys "fish -ic 'nvim'" C-m \; \
             split-window -v -c "FINAL" -l 17 \; \
             resize-pane -t1 -Z
 	fi
 fi
-
