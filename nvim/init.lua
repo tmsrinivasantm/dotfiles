@@ -25,13 +25,6 @@ do
 	vim.o.breakindent = true
 	vim.o.confirm = true
 
-	vim.keymap.set("i", "(", "()<Left>")
-	vim.keymap.set("i", "[", "[]<Left>")
-	vim.keymap.set("i", "{", "{}<Left>")
-	vim.keymap.set("i", '"', '""<Left>')
-	vim.keymap.set("i", "'", "''<Left>")
-
-
 	vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 
 	vim.keymap.set("v", "<", "<gv", { desc = "Outdent and reselect" })
@@ -71,9 +64,9 @@ do
 	vim.o.winborder = 'rounded'
 	vim.o.cursorline = true
 	vim.o.scrolloff = 10
-	vim.opt.shiftwidth = 4
-	vim.opt.tabstop = 4
 
+	vim.opt.shiftwidth = 4 -- the number of spaces inserted for each indentation
+	vim.opt.tabstop = 4    -- insert 2 spaces for a tab
 
 	vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
@@ -118,6 +111,12 @@ end
 
 do
 	local function gh(repo) return 'https://github.com/' .. repo end
+
+	-- pairs ------------------------------------------------------------------------------------
+	vim.pack.add({
+	  { src = 'https://github.com/nvim-mini/mini.pairs', version = 'stable' },
+	})
+	require('mini.pairs').setup({})
 
 	-- git --------------------------------------------------------------------------------------
 	vim.pack.add { gh 'tpope/vim-fugitive' }
@@ -399,6 +398,7 @@ do
 		gopls = {},
 		pyright = {},
 		tsc = {},
+		jdtls = {},
 		rust_analyzer = {
 			capabilities = require('blink.cmp').get_lsp_capabilities(),
 			settings = {
