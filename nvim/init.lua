@@ -231,8 +231,8 @@ do
 
 		highlight_groups = {
 			Comment = { fg = "#575757" },
-			StatusLine = { fg = "text", bg = "surface", inherit = false },
-			StatusLineNC = { fg = "subtle", bg = "surface", inherit = false },
+			StatusLine = { fg = "text", bg = "#060121", inherit = false },
+			StatusLineNC = { fg = "subtle", bg = "#060121", inherit = false },
 		},
 
 	}
@@ -286,6 +286,7 @@ do
 
 	vim.keymap.set('n', '<leader>f', builtin.find_files, { desc = 'find files' })
 	vim.keymap.set('n', '<leader>st', builtin.live_grep, { desc = 'live grep' })
+	vim.keymap.set('n', '<leader>bf', builtin.buffers, { desc = 'find buffer' })
 
 
 	-- treesitter --------------------------------------------------------------------------------------------------------------------------
@@ -332,8 +333,6 @@ do
 
 			vim.keymap.set('n', 'gr', builtin.lsp_references, { buffer = buf, desc = '[G]oto [R]eferences' })
 
-			-- vim.keymap.set('n', 'gri', builtin.lsp_implementations, { buffer = buf, desc = '[G]oto [I]mplementation' })
-
 			vim.keymap.set('n', 'gd', builtin.lsp_definitions, { buffer = buf, desc = '[G]oto [D]efinition' })
 
 			vim.keymap.set('n', '<leader>ls', builtin.lsp_document_symbols,
@@ -344,8 +343,6 @@ do
 
 			vim.keymap.set('n', '<leader>ld', builtin.diagnostics,
 				{ buffer = buf, desc = 'Open diagnostics' })
-
-			-- vim.keymap.set('n', 'grt', builtin.lsp_type_definitions, { buffer = buf, desc = '[G]oto [T]ype Definition' })
 		end,
 	})
 
@@ -363,8 +360,6 @@ do
 			map('<leader>lr', vim.lsp.buf.rename, '[R]e[n]ame')
 			map('<leader>la', vim.lsp.buf.code_action, '[G]oto Code [A]ction', { 'n', 'x' })
 			map('<leader>lf', function() vim.lsp.buf.format { async = true } end, '[F]ormat buffer')
-
-			-- local client = vim.lsp.get_client_by_id(event.data.client_id)
 		end,
 	})
 
@@ -387,21 +382,10 @@ do
 
 		completion = {
 			menu = { border = 'rounded' },
-			-- 	menu = {
-			-- 		border = "rounded",
-			-- 		winhighlight = "Normal:BlinkCmpMenu,FloatBorder:BlinkCmpMenuBorder,CursorLine:BlinkCmpMenuSelection,Search:None",
-			-- 		draw = {
-			-- 			treesitter = { "lsp" },
-			-- 		},
-			-- 	},
 			documentation = {
 				auto_show = false,
 				window = { border = 'rounded' },
 				auto_show_delay_ms = 800,
-				-- 				window = {
-				-- 					border = "rounded",
-				-- 					winhighlight = "Normal:BlinkCmpDoc,FloatBorder:BlinkCmpDocBorder,CursorLine:BlinkCmpDocCursorLine,Search:None",
-				--				},
 			},
 		},
 
