@@ -24,6 +24,7 @@ do
 	vim.o.signcolumn = 'yes'
 	vim.o.breakindent = true
 	vim.o.confirm = true
+	vim.o.ignorecase = true
 
 	vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 
@@ -52,13 +53,22 @@ do
 	vim.o.splitbelow = true
 	vim.keymap.set('n', '<leader>wv', '<cmd>vsplit"<CR>', { desc = 'Move focus to the upper window' })
 	vim.keymap.set('n', '<leader>ws', '<cmd>split"<CR>', { desc = 'Move focus to the upper window' })
-	vim.keymap.set('n', '<leader>wc', '<cmd>q"<CR>', { desc = 'Move focus to the upper window' })
+	vim.keymap.set('n', '<leader>wc', '<cmd>close"<CR>', { desc = 'Move focus to the upper window' })
 
 	vim.keymap.set('n', '<leader>zi', '<cmd>tab split<CR>', { desc = 'Zoom in'})
 	vim.keymap.set('n', '<leader>zo', '<cmd>tab close<CR>', { desc = 'Zoom out' })
 
 
 	vim.keymap.set("n", "<leader>c", "<cmd>bp | bd #<CR>", { desc = "Close buffer without closing split" })
+
+	local function scratchBuffer()
+		vim.cmd("belowright 17 split /tmp/scratch.txt")
+		vim.cmd("setlocal buftype=nofile")
+		vim.cmd("setlocal bufhidden=hide")
+		vim.cmd("setlocal noswapfile")
+		vim.cmd("set nonu")
+	end
+	vim.keymap.set("n", "<leader>x", scratchBuffer, { desc = "Scratch buffer" })
 
 
 	vim.o.winborder = 'rounded'
@@ -112,6 +122,16 @@ end
 do
 	local function gh(repo) return 'https://github.com/' .. repo end
 
+	-- comment ---------------------------------------------------------------------------------
+	vim.pack.add { gh 'numtostr/comment.nvim' }
+	require('Comment').setup({
+		toggler = {
+			line = '<leader>/',
+		},
+		opleader = {
+			line = '<leader>/',
+		}
+	})
 	-- pairs ------------------------------------------------------------------------------------
 	vim.pack.add({
 	  { src = 'https://github.com/nvim-mini/mini.pairs', version = 'stable' },
@@ -211,6 +231,8 @@ do
 
 		highlight_groups = {
 			Comment = { fg = "#575757" },
+			StatusLine = { fg = "text", bg = "surface", inherit = false },
+			StatusLineNC = { fg = "subtle", bg = "surface", inherit = false },
 		},
 
 	}
@@ -263,6 +285,7 @@ do
 	local builtin = require 'telescope.builtin'
 
 	vim.keymap.set('n', '<leader>f', builtin.find_files, { desc = 'find files' })
+	vim.keymap.set('n', '<leader>st', builtin.live_grep, { desc = 'live grep' })
 
 
 	-- treesitter --------------------------------------------------------------------------------------------------------------------------
