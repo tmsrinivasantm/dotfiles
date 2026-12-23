@@ -1,18 +1,5 @@
 do
-	-- Enable faster startup by caching compiled Lua modules
 	vim.loader.enable()
-	-- local function make_transparent()
-	-- 	local groups = { 'Normal', 'NormalNC', 'SignColumn',
-	-- 		'StatusLine', 'StatusLineNC', 'EndOfBuffer' }
-	-- 	for _, group in ipairs(groups) do
-	-- 		vim.api.nvim_set_hl(0, group, { bg = 'NONE', ctermbg = 'NONE' })
-	-- 	end
-	-- end
-
-	-- make_transparent()
-	-- vim.api.nvim_create_autocmd('ColorScheme', {
-	-- 	callback = make_transparent,
-	-- })
 
 	vim.opt.fillchars = { eob = " " }
 	vim.opt.number = true
@@ -75,8 +62,8 @@ do
 	vim.o.cursorline = true
 	vim.o.scrolloff = 10
 
-	vim.opt.shiftwidth = 4 -- the number of spaces inserted for each indentation
-	vim.opt.tabstop = 4    -- insert 2 spaces for a tab
+	vim.opt.shiftwidth = 4
+	vim.opt.tabstop = 4
 
 	vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
@@ -122,6 +109,10 @@ end
 do
 	local function gh(repo) return 'https://github.com/' .. repo end
 
+	-- guess indent
+	vim.pack.add { gh 'NMAC427/guess-indent.nvim' }
+	require('guess-indent').setup {}
+
 	-- comment ---------------------------------------------------------------------------------
 	vim.pack.add { gh 'numtostr/comment.nvim' }
 	require('Comment').setup({
@@ -132,6 +123,7 @@ do
 			line = '<leader>/',
 		}
 	})
+
 	-- pairs ------------------------------------------------------------------------------------
 	vim.pack.add({
 	  { src = 'https://github.com/nvim-mini/mini.pairs', version = 'stable' },
