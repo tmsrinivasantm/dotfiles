@@ -132,8 +132,8 @@ do
 		  ['"'] = '"',
 		  ["'"] = "'",
 		  ["`"] = "`",
+		  ["<"] = ">",
 	}
-
 	for open, close in pairs(surrounds) do
 	  vim.keymap.set("x", open, function()
 		local mode = vim.fn.mode()
