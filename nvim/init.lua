@@ -124,11 +124,29 @@ do
 		}
 	})
 
+	-- surround ---------------------------------------------------------------------------------
+	local surrounds = {
+		  ["("] = ")",
+		  ["{"] = "}",
+		  ["["] = "]",
+		  ['"'] = '"',
+		  ["'"] = "'",
+		  ["`"] = "`",
+	}
+
+	for open, close in pairs(surrounds) do
+	  vim.keymap.set("x", open, function()
+		local mode = vim.fn.mode()
+		if mode == "V" then
+		  return "c" .. open .. "<CR><C-r><C-o>\"<CR>" .. close .. "<Esc>V`[=']`"
+		end
+		return "c" .. open .. "<C-r><C-o>\"" .. close .. "<Esc>"
+	  end, { expr = true, silent = true, desc = "Surround selection with " .. open .. close })
+	end
+
 	-- pairs ------------------------------------------------------------------------------------
-	vim.pack.add({
-	  { src = 'https://github.com/nvim-mini/mini.pairs', version = 'stable' },
-	})
-	require('mini.pairs').setup({})
+	vim.pack.add({ gh "windwp/nvim-autopairs" })
+	require('nvim-autopairs').setup({})
 
 	-- git --------------------------------------------------------------------------------------
 	vim.pack.add { gh 'tpope/vim-fugitive' }
