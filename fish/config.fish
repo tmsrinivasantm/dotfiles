@@ -41,14 +41,13 @@ if status is-interactive # Commands to run in interactive sessions can go here
     alias neofetch 'fastfetch'
 
     fzf --fish | source
-    # eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv fish)"
     starship init fish | source
     nvm use latest --silent
     source "$HOME/.cargo/env.fish"
 
     # alt + backspace inside double quotes does not remove opening double quotes
     bind \e\x7f backward-kill-word
-    bind ctrl-e accept-autosuggestion
+    bind ctrl-e accept-autosuggestion end-of-line
 
     function multicd
       echo cd (string repeat -n (math (string length -- $argv[1]) - 1) ../)
