@@ -127,7 +127,7 @@ hl.config({
         force_zero_scaling = true
     },
     decoration = {
-        rounding         = 0,
+        rounding         = 5,
         rounding_power   = 2,
 
         -- Change transparency of focused and unfocused windows
@@ -215,7 +215,9 @@ hl.config({
         merge_groups_on_drag = false,
         merge_groups_on_groupbar = false,
         groupbar = {
-            enabled = true
+            enabled = true,
+            disable_when_only = true,
+            render_titles = false,
         },
         col = {
             border_active   = { colors = { "rgba(535963ee)", "rgba(535963ee)" }, angle = 45 },
@@ -248,8 +250,8 @@ hl.config({
 
 hl.config({
     misc = {
-        force_default_wallpaper = 0,     -- Set to 0 or 1 to disable the anime mascot wallpapers
-        disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
+        force_default_wallpaper = 0,
+        disable_hyprland_logo   = true,
         initial_workspace_tracking = 0,
     },
 })
