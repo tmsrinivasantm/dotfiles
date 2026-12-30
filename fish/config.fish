@@ -48,6 +48,7 @@ if status is-interactive # Commands to run in interactive sessions can go here
 
     # alt + backspace inside double quotes does not remove opening double quotes
     bind \e\x7f backward-kill-word
+    bind ctrl-e accept-autosuggestion
 
     function multicd
       echo cd (string repeat -n (math (string length -- $argv[1]) - 1) ../)
