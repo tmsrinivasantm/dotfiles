@@ -7,6 +7,7 @@ do
 	vim.g.mapleader = ' '
 	vim.g.maplocalleader = ' '
 	vim.g.have_nerd_font = true
+	vim.g.netrw_liststyle = 3
 	vim.o.undofile = true
 	vim.o.signcolumn = 'yes'
 	vim.o.breakindent = true

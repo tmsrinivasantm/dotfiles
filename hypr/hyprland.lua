@@ -87,6 +87,18 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -----------------------
 
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
+hl.layout.register("columns", {
+    recalculate = function(ctx)
+        local n = #ctx.targets
+        if n == 0 then
+            return
+        end
+
+        for i, target in ipairs(ctx.targets) do
+            target:place(ctx:column(i, n))
+        end
+    end,
+})
 hl.config({
     binds = {
         movefocus_cycles_fullscreen = true
@@ -196,10 +208,26 @@ hl.config({
     },
 })
 
+hl.config({
+    group = {
+        auto_group = false,
+        drag_into_group = 0,
+        merge_groups_on_drag = false,
+        merge_groups_on_groupbar = false,
+        groupbar = {
+            enabled = true
+        },
+        col = {
+            border_active   = { colors = { "rgba(535963ee)", "rgba(535963ee)" }, angle = 45 },
+            border_inactive = "rgba(11111155)",
+        },
+    },
+})
+
 -- See https://wiki.hypr.land/configuring/layouts/master-layout/ for more
 hl.config({
     master = {
-        new_status = "master",
+        -- new_status = "master",
     },
 })
 
@@ -207,7 +235,7 @@ hl.config({
 hl.config({
     scrolling = {
         fullscreen_on_one_column = true,
-        focus_fit_method = true,
+        focus_fit_method = 0,
         column_width = 0.5,
         explicit_column_widths = "0.5, 1.0",
 
@@ -301,10 +329,11 @@ hl.bind(mainMod .. "+ Backspace", hl.dsp.exec_cmd("hyprlock"))
 local closeWindowBind = hl.bind("CTRL + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 -- hl.bind(mainMod .. " + M",
--- hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle", layout_aware = false}))
+-- hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle", layout_aware = true})
 hl.bind(mainMod .. " + M", hl.dsp.layout("colresize +conf"))
-hl.bind(mainMod .. " + Tab",
-    hl.dsp.window.fullscreen({ action = "toggle" }))
+-- hl.bind(mainMod .. " + Tab",
+--     hl.dsp.window.fullscreen({ action = "toggle" }))
+hl.bind(mainMod .. " + Tab", hl.dsp.group.next())
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("brave-browser"))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 -- hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -414,3 +443,31 @@ hl.window_rule({
     match = { class = "^termtmux$|^editor$|^brave-browser$"},
     scrolling_width = 1.0,
 })
+
+local target = {
+    ["brave-browser"] = true,
+}
+
+hl.on("window.open", function(win)
+    if not target[win.class] or win.floating or not win.workspace then return end
+
+    for _, other in ipairs(hl.get_windows()) do
+        if other.address ~= win.address and other.class == win.class
+            and other.workspace and other.workspace.id == win.workspace.id
+            and other.group
+        then
+            if win.group then win.group:remove(win) end
+            other.group:add(win)
+            hl.dispatch(hl.dsp.focus({ window = win }))
+            return
+        end
+    end
+end)
+
+for class in pairs(target) do
+    hl.window_rule({
+        name = "group-" .. class,
+        match = { class = "^" .. class .. "$" },
+        group = "set",
+    })
+end
